@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顾友诚 — 个人主页</title>
+    <style>
+        /* ============================================================
+           全局样式 — 深紫色沉稳风格
+           修改提示：改颜色请搜索 "--color" 开头的 CSS 变量
+           ============================================================ */
+        :root {
+            --color-primary: #2d1b69;
+            --color-primary-light: #4c1d95;
+            --color-accent: #7c3aed;
+            --color-accent-light: #ede9fe;
+            --color-bg: #f5f3f8;
+            --color-card: #ffffff;
+            --color-text: #1e1b2e;
+            --color-text-secondary: #5c5a6e;
+            --color-border: #e2dff0;
+            --color-tag-bg: #f3f0fa;
+            --color-tag-text: #4c1d95;
+            --radius: 10px;
+            --shadow: 0 1px 3px rgba(45, 27, 105, 0.06), 0 1px 2px rgba(45, 27, 105, 0.04);
+            --shadow-md: 0 4px 12px rgba(45, 27, 105, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---- 导航栏 ---- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--color-primary);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 16px rgba(45, 27, 105, 0.15);
+        }
+        .navbar-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 56px;
+        }
+        .navbar-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .navbar-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+        .navbar-links a:hover {
+            color: #fff;
+        }
+
+        /* ---- 主体容器 ---- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 32px 24px 80px;
+        }
+
+        /* ---- 头部 ---- */
+        .hero {
+            text-align: center;
+            padding: 56px 24px 40px;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+        }
+        .hero .subtitle {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            font-weight: 400;
+        }
+        .hero-contact {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+        }
+        .hero-contact a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+        .hero-bio {
+            max-width: 640px;
+            margin: 18px auto 0;
+            font-size: 0.92rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ---- 通用卡片 ---- */
+        .card {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px 36px;
+            margin-bottom: 24px;
+            border: 1px solid var(--color-border);
+            transition: box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--color-accent-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 .icon {
+            font-size: 1.3rem;
+        }
+
+        /* ---- 基本信息 ---- */
+        .contact-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 12px;
+            list-style: none;
+        }
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+        .contact-list .label {
+            font-weight: 600;
+            color: var(--color-text);
+            min-width: 48px;
+        }
+        .contact-list a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+        .contact-list a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---- 时间线条目 ---- */
+        .entry {
+            margin-bottom: 24px;
+        }
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .entry-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--color-text);
+        }
+        .entry-sub {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--color-primary-light);
+        }
+        .entry-date {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+        .entry-detail {
+            font-size: 0.92rem;
+            color: var(--color-text-secondary);
+            margin-top: 4px;
+        }
+        .entry ul {
+            margin: 8px 0 0 18px;
+            font-size: 0.92rem;
+            color: var(--color-text-secondary);
+        }
+        .entry ul li {
+            margin-bottom: 4px;
+        }
+        .entry-divider {
+            border: none;
+            border-top: 1px solid var(--color-border);
+            margin: 18px 0;
+        }
+
+        /* ---- 标签 ---- */
+        .tag {
+            display: inline-block;
+            background: var(--color-tag-bg);
+            color: var(--color-tag-text);
+            font-size: 0.82rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin: 3px 4px;
+            font-weight: 500;
+        }
+
+        /* ---- 研究兴趣标签组 ---- */
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* ---- 技能两栏 ---- */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .skill-grid h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-primary-light);
+            margin-bottom: 10px;
+        }
+        .skill-grid p {
+            font-size: 0.93rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* ---- 奖项列表 ---- */
+        .award-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px;
+        }
+        .award-list li {
+            font-size: 0.93rem;
+            padding: 8px 14px;
+            background: var(--color-accent-light);
+            border-radius: 6px;
+            color: var(--color-primary);
+        }
+        .award-list .award-date {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            margin-left: 8px;
+        }
+
+        /* ---- 页脚 ---- */
+        .footer {
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 0.82rem;
+            padding: 32px 24px;
+        }
+
+        /* ---- 响应式 ---- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 24px 20px;
+            }
+            .navbar-links {
+                gap: 10px;
+            }
+            .navbar-links a {
+                font-size: 0.78rem;
+            }
+            .navbar-name {
+                font-size: 1rem;
+            }
+            .contact-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .entry-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     导航栏
+     ============================================================ -->
+<nav class="navbar">
+    <div class="navbar-inner">
+        <span class="navbar-name">顾友诚</span>
+        <ul class="navbar-links">
+            <li><a href="#education">教育</a></li>
+            <li><a href="#research">研究</a></li>
+            <li><a href="#publications">成果</a></li>
+            <li><a href="#awards">荣誉</a></li>
+            <li><a href="#other">其他</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ============================================================
+     头部 — 姓名
+     ============================================================ -->
+<header class="hero">
+    <h1>顾友诚</h1>
+    <p class="subtitle">Youcheng Gu — 苏州大学 · 会计学 + 人工智能 双学士学位</p>
+    <div class="hero-contact">
+        <span>✉️ <a href="mailto:youcheng_gu@163.com">youcheng_gu@163.com</a></span>
+        <span>📍 江苏苏州 · 苏州大学东校区</span>
+    </div>
+</header>
+
+<div class="container">
+
+<!-- ============================================================
+         研究兴趣
+         ============================================================ -->
+    <section class="card" id="interests">
+        <h2>研究兴趣</h2>
+        <div class="tag-group">
+            <span class="tag" style="font-size:0.92rem;padding:6px 16px;">Empirical Asset Pricing</span>
+            <span class="tag" style="font-size:0.92rem;padding:6px 16px;">Corporate Innovation</span>
+            <span class="tag" style="font-size:0.92rem;padding:6px 16px;">Corporate Culture</span>
+            <span class="tag" style="font-size:0.92rem;padding:6px 16px;">Information Intermediaries</span>
+        </div>
+    </section>
+
+<!-- ============================================================
+         教育背景
+         ============================================================ -->
+    <section class="card" id="education">
+        <h2>教育背景</h2>
+
+        <!-- 苏州大学 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">苏州大学（211工程、双一流高校）</span>
+                <span class="entry-date">2023年9月 – 2027年6月</span>
+            </div>
+            <div class="entry-sub">会计学（管理学学士）+ 人工智能（工学学士）双学士学位培养项目</div>
+            <div class="entry-detail">GPA：3.6 / 4.0 &nbsp;|&nbsp; 均分：85 / 100</div>
+            <div class="entry-detail" style="margin-top:6px;">
+                <strong>核心课程：</strong>
+                <span class="tag">微观经济学（94）</span>
+                <span class="tag">统计与计量经济学（93）</span>
+                <span class="tag">人工智能与商业分析（91）</span>
+                <span class="tag">数据挖掘（93）</span>
+                <span class="tag">高级财务管理（93）</span>
+                <span class="tag">会计信息系统（97）</span>
+            </div>
+        </div>
+
+        <hr class="entry-divider">
+
+        <!-- 剑桥大学 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">剑桥大学 — Data Analysis for Economics and Policy（进修课程）</span>
+                <span class="entry-date">2025年10月 – 2025年12月</span>
+            </div>
+            <div class="entry-detail">
+                授课教师：Prof. Donald Robertson（University of Cambridge）&nbsp;|&nbsp; 成绩：89.3 / 100（A）
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         学术成果
+         ============================================================ -->
+    <section class="card" id="publications">
+        <h2>学术成果</h2>
+
+        <div style="font-weight:700;font-size:0.95rem;color:var(--color-primary-light);margin-bottom:10px;">期刊论文</div>
+
+        <div class="entry">
+            <div class="entry-title" style="font-size:0.93rem;">A Qualitative Descriptive Case Study on the Incentive Strategies of Hospice Care Volunteers</div>
+            <div class="entry-detail">
+                Wu, Y., Cheng, R., Liu, Y., Yao, Y., <strong>Gu, Y.</strong>, Sun, D., Jiang, M., & Li, H. (2026). <em>BMC Palliative Care</em>.
+                <a href="https://doi.org/10.1186/s12904-026-02150-9e" target="_blank" rel="noopener" style="color:var(--color-accent);">DOI</a>
+            </div>
+        </div>
+
+        <div class="entry">
+            <div class="entry-title" style="font-size:0.93rem;">Artificial Intelligence Methods Empowering Empirical Research in Public Policy: A Review of Theoretical Foundations and Practices</div>
+            <div class="entry-detail">
+                <strong>Gu, Y.</strong> (2025). <em>Journal of Applied Economics and Policy Studies</em>, 18(9).
+                <a href="https://doi.org/10.54254/2977-5701/2025.26943" target="_blank" rel="noopener" style="color:var(--color-accent);">DOI</a>
+            </div>
+        </div>
+
+        <hr class="entry-divider">
+
+        <div style="font-weight:700;font-size:0.95rem;color:var(--color-primary-light);margin-bottom:10px;">会议论文</div>
+
+        <div class="entry">
+            <div class="entry-title" style="font-size:0.93rem;">Based on CHARLS Data: Modeling and Empirical Research on Long-term Care Insurance-driven Rural Elderly Care Service Behavior</div>
+            <div class="entry-detail">
+                Cheng, R., Wang, Q., & <strong>Gu, Y.</strong> (2025). <em>The 2025 International Conference on Finance, Economics and Social Science (FESS 2025)</em>.
+            </div>
+        </div>
+
+        <hr class="entry-divider">
+
+        <div style="font-weight:700;font-size:0.95rem;color:var(--color-primary-light);margin-bottom:10px;">软件著作权</div>
+        <div class="entry">
+            <div class="entry-title" style="font-size:0.93rem;">智能会计凭证录入软件 V1.0</div>
+            <div class="entry-detail">
+                登记号：2024SR2136842 · 中国版权保护中心
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         研究经历
+         ============================================================ -->
+    <section class="card" id="research">
+        <h2>研究经历</h2>
+
+        <!-- 项目 1 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">Consumer Online Complaints, External Attention, and Stock Price Crash Risk</span>
+                <span class="entry-date">2025年3月 – 至今</span>
+            </div>
+            <div class="entry-detail">探究消费者在线投诉对中国A股消费型上市公司股价崩盘风险的影响及其机制。</div>
+            <ul>
+                <li>基于黑猫投诉平台、CSMAR和CNRDS构建2018–2024年面板数据，以NCSKEW和DUVOL度量股价崩盘风险</li>
+                <li>采用回归与调节效应模型，辅以PSM、工具变量法及高维固定效应处理内生性，并进行多层次异质性分析</li>
+                <li>发现消费者在线投诉显著加剧股价崩盘风险；分析师关注与正面媒体报道缓解该效应，而散户关注与负面媒体报道则放大之；效应在非国有企业、制造业及市场化程度更高的地区更为显著</li>
+            </ul>
+        </div>
+
+        <hr class="entry-divider">
+
+        <!-- 项目 2 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">The Lighthouse on the Way Home: Incentive Strategies of Hospice Care Volunteers</span>
+                <span class="entry-date">2025年4月 – 2026年2月</span>
+            </div>
+            <div class="entry-detail">探究促进安宁疗护志愿者持续参与的多维激励策略。</div>
+            <ul>
+                <li>从利益相关者视角设计描述性质性研究，开展参与式观察与半结构化深度访谈</li>
+                <li>采用传统内容分析法提炼出四个激励维度：物质、组织、精神与成长激励，涵盖福利支持、价值认可与反思性发展</li>
+            </ul>
+        </div>
+
+        <hr class="entry-divider">
+
+        <!-- 项目 3 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">The Influence of Alcohol Culture on Corporate Innovation</span>
+                <span class="entry-date">2025年3月 – 2025年11月</span>
+            </div>
+            <div class="entry-detail">探究中国酒文化对企业技术创新的影响及其内在机制。</div>
+            <ul>
+                <li>基于2012–2022年A股非金融上市公司数据（CSMAR、CNRDS），手工构建城市级酒文化强度指数</li>
+                <li>以区域年均气温为工具变量，结合PSM与高维固定效应处理内生性</li>
+                <li>发现酒文化通过社会网络、融资约束缓解、寻租便利及管理者风险偏好等渠道显著促进企业技术创新，在非国企和市场化较低地区更为突出</li>
+            </ul>
+        </div>
+
+        <hr class="entry-divider">
+
+        <!-- 项目 4 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">AI Methods Empowering Empirical Research in Public Policy: A Review</span>
+                <span class="entry-date">2024年12月 – 2025年9月</span>
+            </div>
+            <div class="entry-detail">系统梳理AI在公共政策实证研究中的理论基础与应用实践。</div>
+            <ul>
+                <li>基于Web of Science、CNKI和万方数据检索并筛选AI与公共政策交叉文献，围绕理论、方法论与应用领域进行系统综述</li>
+                <li>勾勒出该领域研究版图，总结主流研究范式与方法趋势</li>
+            </ul>
+        </div>
+
+        <hr class="entry-divider">
+
+        <!-- 项目 5 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">Long-term Care Insurance and Rural Elderly Care Behavior: Evidence from CHARLS</span>
+                <span class="entry-date">2025年6月 – 2025年12月</span>
+            </div>
+            <div class="entry-detail">基于CHARLS数据，构建长护险驱动农村老年人照护服务行为的理论模型并开展实证分析。</div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         荣誉奖项
+         ============================================================ -->
+    <section class="card" id="awards">
+        <h2>荣誉奖项</h2>
+        <ul class="award-list">
+            <li>1999级会计学专项奖学金<span class="award-date">2025年11月</span></li>
+            <li>院精神文明专项奖学金<span class="award-date">2025年11月</span></li>
+            <li>全国大学生创新创业大赛国家级立项<span class="award-date">2025年4月</span></li>
+            <li>全国大学生统计建模大赛省级三等奖（江苏赛区）<span class="award-date">2025年3月</span></li>
+            <li>院优秀学生干部</li>
+            <li>优秀新闻人</li>
+        </ul>
+    </section>
+
+
+    <!-- ============================================================
+         其他经历
+         ============================================================ -->
+    <section class="card" id="other">
+        <h2>其他经历</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">全国大学生创新创业大赛（国家级立项）</span>
+                <span class="entry-date">2025年4月 – 至今</span>
+            </div>
+            <div class="entry-detail">参与AI智慧安宁志愿者招募管理平台的文献调研、量表信效度检验、系统架构设计与开发，已发表SSCI论文一篇。</div>
+        </div>
+
+        <hr class="entry-divider">
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">全国大学生统计建模大赛（省级三等奖）</span>
+                <span class="entry-date">2025年3月 – 2025年4月</span>
+            </div>
+            <div class="entry-detail">采集并分析2016–2024年汽车销量数据，构建三维Lotka-Volterra模型预测市场竞争格局，完成约12,000字论文。</div>
+        </div>
+
+        <hr class="entry-divider">
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">中信证券苏州分公司 · 业务发展部</span>
+                <span class="entry-date">2025年8月</span>
+            </div>
+        </div>
+
+        <hr class="entry-divider">
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">苏州衡平会计师事务所有限公司 · 审计部</span>
+                <span class="entry-date">2024年7月 – 2024年8月</span>
+            </div>
+        </div>
+
+        <hr class="entry-divider">
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">苏州大学商学院新闻中心 · 副主任兼网络技术部部长</span>
+                <span class="entry-date">2023年9月 – 至今</span>
+            </div>
+        </div>
+    </section>
+
+
+</div>
+
+<!-- ============================================================
+     页脚
+     ============================================================ -->
+<footer class="footer">
+    © 2026 顾友诚 &nbsp;|&nbsp; 最后更新：2026年6月
+</footer>
+
+</body>
+</html>
